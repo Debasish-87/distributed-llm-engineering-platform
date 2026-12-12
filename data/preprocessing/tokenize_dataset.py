@@ -60,7 +60,8 @@ def tokenize_dataset():
         full_result = tokenizer.apply_chat_template(
             full_messages,
             tokenize=True,
-            add_generation_prompt=False
+            add_generation_prompt=False,
+            return_dict=True
         )
 
         full_ids = full_result["input_ids"]
@@ -75,7 +76,8 @@ def tokenize_dataset():
         prompt_result = tokenizer.apply_chat_template(
             prompt_messages,
             tokenize=True,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            return_dict=True
         )
 
         prompt_ids = prompt_result["input_ids"]
