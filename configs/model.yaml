@@ -1,0 +1,15 @@
+model:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  architecture: "causal_lm"
+  trust_remote_code: false
+
+tokenizer:
+  name: "Qwen/Qwen2.5-3B-Instruct"
+  padding_side: "right"
+  truncation: true
+
+precision:
+  dtype: "float16"
+
+sequence:
+  max_length: 2048
