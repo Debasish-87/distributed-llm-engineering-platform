@@ -65,7 +65,7 @@ def create_training_arguments(config):
         )
 
     project_root = Path(__file__).resolve().parents[2]
-    output_dir = project_root / "outputs" / "checkpoints"
+    output_dir = project_root / "model" / "Model_outputs" / "checkpoints"
 
     arguments = TrainingArguments(
         output_dir=str(output_dir),

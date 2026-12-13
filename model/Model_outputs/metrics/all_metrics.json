@@ -1,0 +1,24 @@
+{
+    "training_metrics": {
+        "train_runtime": 6739.9557,
+        "train_samples_per_second": 3.189,
+        "train_steps_per_second": 0.199,
+        "total_flos": 6.061918849807155e+16,
+        "train_loss": 0.6478605843370869,
+        "epoch": 1.0
+    },
+    "evaluation_metrics": {
+        "eval_loss": 0.5879724025726318,
+        "eval_runtime": 195.0348,
+        "eval_samples_per_second": 13.777,
+        "eval_steps_per_second": 6.891,
+        "epoch": 1.0
+    },
+    "testing_metrics": {
+        "test_loss": 0.5861029624938965,
+        "test_runtime": 196.3803,
+        "test_samples_per_second": 13.688,
+        "test_steps_per_second": 6.844,
+        "epoch": 1.0
+    }
+}

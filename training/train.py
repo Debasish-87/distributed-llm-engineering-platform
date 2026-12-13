@@ -20,7 +20,8 @@ from training.trainer.training_arguments import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATASET_PATH = PROJECT_ROOT / "data" / "datasets" / "tokenized"
-OUTPUT_PATH = PROJECT_ROOT / "outputs"
+OUTPUT_PATH = PROJECT_ROOT / "model" / "Model_outputs"
+METRICS_PATH = OUTPUT_PATH / "metrics"
 
 
 def load_project_config():
@@ -266,25 +267,24 @@ def run_training():
 
     if trainer.is_world_process_zero():
 
-        OUTPUT_PATH.mkdir(
+        METRICS_PATH.mkdir(
             parents=True,
             exist_ok=True
         )
 
-        trainer.save_metrics(
-            "train",
-            train_result.metrics
-        )
+        metrics_files = {
+            "train_results.json": train_result.metrics,
+            "eval_results.json": eval_metrics,
+            "test_results.json": test_metrics
+        }
 
-        trainer.save_metrics(
-            "eval",
-            eval_metrics
-        )
-
-        trainer.save_metrics(
-            "test",
-            test_metrics
-        )
+        for filename, metrics in metrics_files.items():
+            with open(
+                METRICS_PATH / filename,
+                "w",
+                encoding="utf-8"
+            ) as file:
+                json.dump(metrics, file, indent=4)
 
         all_metrics = {
             "training_metrics": train_result.metrics,
@@ -293,16 +293,11 @@ def run_training():
         }
 
         with open(
-            OUTPUT_PATH / "all_metrics.json",
+            METRICS_PATH / "all_metrics.json",
             "w",
             encoding="utf-8"
         ) as file:
-
-            json.dump(
-                all_metrics,
-                file,
-                indent=4
-            )
+            json.dump(all_metrics, file, indent=4)
 
         print("\nFinal model saved:", final_model_path)
         print("Training, evaluation and testing metrics saved.")

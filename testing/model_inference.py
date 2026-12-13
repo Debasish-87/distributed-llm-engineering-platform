@@ -15,9 +15,9 @@ from peft import PeftModel
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 MODEL_CONFIG_PATH = PROJECT_ROOT / "configs" / "model.yaml"
-FINAL_MODEL_PATH = PROJECT_ROOT / "outputs" / "final_model"
+FINAL_MODEL_PATH = PROJECT_ROOT / "model" / "Model_outputs" / "final_model"
 
-RESULTS_PATH = PROJECT_ROOT / "outputs" / "inference_results.json"
+RESULTS_PATH = PROJECT_ROOT / "inference" / "outputs" / "responses" / "inference_results.json"
 
 
 def load_model_config():

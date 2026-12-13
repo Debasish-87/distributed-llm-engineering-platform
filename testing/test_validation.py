@@ -5,9 +5,9 @@ import json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-RESULTS_PATH = PROJECT_ROOT / "outputs" / "inference_results.json"
+RESULTS_PATH = PROJECT_ROOT / "inference" / "outputs" / "responses" / "inference_results.json"
 
-VALIDATION_PATH = PROJECT_ROOT / "outputs" / "test_validation.json"
+VALIDATION_PATH = PROJECT_ROOT / "testing" / "outputs" / "validation" / "test_validation.json"
 
 
 def load_test_results():

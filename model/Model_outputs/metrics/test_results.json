@@ -1,0 +1,7 @@
+{
+    "epoch": 1.0,
+    "test_loss": 0.5861029624938965,
+    "test_runtime": 196.3803,
+    "test_samples_per_second": 13.688,
+    "test_steps_per_second": 6.844
+}
