@@ -17,7 +17,7 @@ CALIBRATION_DATA = [
 
 def quantize_gptq(model_path, output_path, bits):
     import torch
-    from gptqmodel import GPTQModel, QuantizeConfig
+    from gptqmodel import GPTQModel, QuantizeConfig, CalibrationConfig
 
     if bits not in (4, 8):
         raise ValueError(f"Unsupported GPTQ precision: {bits}")
@@ -38,6 +38,10 @@ def quantize_gptq(model_path, output_path, bits):
         group_size=128,
     )
 
+    calibration_config = CalibrationConfig(
+        dataset=CALIBRATION_DATA
+    )
+
     model = None
 
     try:
@@ -46,7 +50,7 @@ def quantize_gptq(model_path, output_path, bits):
             quant_config,
         )
 
-        model.quantize(CALIBRATION_DATA)
+        model.quantize(calibration_config)
         model.save(str(output_path))
 
         if not any(output_path.iterdir()):
