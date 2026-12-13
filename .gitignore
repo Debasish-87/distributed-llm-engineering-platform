@@ -23,7 +23,6 @@ outputs/
 
 # Generated model artifacts
 model/Model_outputs/merged_model/
-model/Model_outputs/quantized_models/
 model/Model_outputs/checkpoints/
 model/Model_outputs/final_model/
 

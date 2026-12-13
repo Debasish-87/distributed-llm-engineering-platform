@@ -1,0 +1,44 @@
+{
+    "methods": {
+        "fp16": {
+            "status": "SUCCESS",
+            "benchmark_type": "vLLM",
+            "model_size_gb": 5.75,
+            "average_latency_seconds": 0.4023256395000317,
+            "total_latency_seconds": 4.023256395000317,
+            "throughput_tokens_per_second": 318.15024306943263,
+            "average_generated_tokens": 128.0,
+            "total_generated_tokens": 1280,
+            "baseline_gpu_memory_mb": 12051.1875,
+            "peak_gpu_memory_mb": 12051.1875,
+            "test_runs": 10
+        },
+        "gptq_int8": {
+            "status": "SUCCESS",
+            "benchmark_type": "vLLM",
+            "model_size_gb": 3.23,
+            "average_latency_seconds": 0.2548998879999999,
+            "total_latency_seconds": 2.548998879999999,
+            "throughput_tokens_per_second": 502.1579295476193,
+            "average_generated_tokens": 128.0,
+            "total_generated_tokens": 1280,
+            "baseline_gpu_memory_mb": 11999.1875,
+            "peak_gpu_memory_mb": 11999.1875,
+            "test_runs": 10
+        },
+        "gptq_int4": {
+            "status": "SUCCESS",
+            "benchmark_type": "vLLM",
+            "model_size_gb": 1.93,
+            "average_latency_seconds": 0.1753994003000116,
+            "total_latency_seconds": 1.7539940030001162,
+            "throughput_tokens_per_second": 627.1401145719466,
+            "average_generated_tokens": 110.0,
+            "total_generated_tokens": 1100,
+            "baseline_gpu_memory_mb": 11999.1875,
+            "peak_gpu_memory_mb": 11999.1875,
+            "test_runs": 10
+        }
+    },
+    "timestamp": "2026-12-13T18:56:38.543030+00:00"
+}

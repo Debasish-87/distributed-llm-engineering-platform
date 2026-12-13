@@ -1,0 +1,4 @@
+method,status,model_size_gb,average_latency_seconds,total_latency_seconds,throughput_tokens_per_second,average_generated_tokens,total_generated_tokens,baseline_gpu_memory_mb,peak_gpu_memory_mb,test_runs
+fp16,SUCCESS,5.75,0.4023256395000317,4.023256395000317,318.15024306943263,128.0,1280,12051.1875,12051.1875,10
+gptq_int8,SUCCESS,3.23,0.2548998879999999,2.548998879999999,502.1579295476193,128.0,1280,11999.1875,11999.1875,10
+gptq_int4,SUCCESS,1.93,0.1753994003000116,1.7539940030001162,627.1401145719466,110.0,1100,11999.1875,11999.1875,10
