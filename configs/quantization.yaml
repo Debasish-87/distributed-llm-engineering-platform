@@ -5,8 +5,6 @@ model:
 quantization:
   methods:
     - fp16
-    - bitsandbytes_nf4
-    - bitsandbytes_int8
     - gptq_int8
     - gptq_int4
 
@@ -14,8 +12,8 @@ benchmark:
   warmup_runs: 3
   test_runs: 10
   max_new_tokens: 128
+  gpu_memory_utilization: 0.80
 
 output:
   model_dir: "model/Model_outputs/quantized_models"
   results_dir: "inference/outputs/benchmarks"
-  
