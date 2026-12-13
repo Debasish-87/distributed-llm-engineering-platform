@@ -15,15 +15,26 @@ venv/
 outputs/
 *.log
 
-# Model checkpoints
+# Model checkpoints and weights
 *.pt
 *.pth
 *.bin
 *.safetensors
 
+# Generated model artifacts
+model/Model_outputs/merged_model/
+model/Model_outputs/quantized_models/
+model/Model_outputs/checkpoints/
+model/Model_outputs/final_model/
+
 # Dataset files
 data/datasets/
 data/raw/
+
+# Generated outputs
+inference/outputs/
+testing/outputs/
+model/quantization/outputs/
 
 # OS files
 .DS_Store
@@ -32,5 +43,6 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
 # Large model archives
 lora_adapter.zip
