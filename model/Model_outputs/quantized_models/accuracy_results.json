@@ -1,0 +1,29 @@
+[
+    {
+        "model": "FP16",
+        "examples": 256,
+        "response_tokens": 60383,
+        "average_loss": 0.41643201898348314,
+        "perplexity": 1.5165409018258627,
+        "token_accuracy": 0.8569961744199527,
+        "loss_degradation_percent": 0.0
+    },
+    {
+        "model": "GPTQ_INT8",
+        "examples": 256,
+        "response_tokens": 60383,
+        "average_loss": 0.41655925647567615,
+        "perplexity": 1.5167338749634678,
+        "token_accuracy": 0.8565655896527168,
+        "loss_degradation_percent": 0.03055420486244057
+    },
+    {
+        "model": "GPTQ_INT4",
+        "examples": 256,
+        "response_tokens": 60383,
+        "average_loss": 0.4604664267727339,
+        "perplexity": 1.5848130118486317,
+        "token_accuracy": 0.8438302171140885,
+        "loss_degradation_percent": 10.574212784295364
+    }
+]
