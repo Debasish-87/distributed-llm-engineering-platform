@@ -1,0 +1,8 @@
+QUANTIZATION QUALITY COMPARISON
+Factor,FP16,INT8,INT4
+Model size,5.75 GB,3.23 GB,1.93 GB
+Size reduction,0%,43.85%,66.50%
+Throughput,318.15,502.16,627.14
+Perplexity,1.5165,1.5167,1.5848
+Token accuracy,85.70%,85.66%,84.38%
+Loss degradation,0%,0.03%,10.57%
