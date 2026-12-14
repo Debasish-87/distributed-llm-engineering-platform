@@ -1,0 +1,27 @@
+experiments:
+  - name: baseline
+    parameters: {}
+
+  - name: max_num_seqs_16
+    parameters:
+      max_num_seqs: 16
+
+  - name: max_num_seqs_32
+    parameters:
+      max_num_seqs: 32
+
+  - name: max_num_batched_tokens_2048
+    parameters:
+      max_num_batched_tokens: 2048
+
+  - name: max_num_batched_tokens_4096
+    parameters:
+      max_num_batched_tokens: 4096
+
+  - name: chunked_prefill
+    parameters:
+      enable_chunked_prefill: true
+
+  - name: gpu_memory_utilization_0.90
+    parameters:
+      gpu_memory_utilization: 0.90
