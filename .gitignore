@@ -25,6 +25,8 @@ outputs/
 model/Model_outputs/merged_model/
 model/Model_outputs/checkpoints/
 model/Model_outputs/final_model/
+# Generated quantized models
+model/Model_outputs/quantized_models/
 
 # Dataset files
 data/datasets/
@@ -46,3 +48,4 @@ Thumbs.db
 # Large model archives
 lora_adapter.zip
 merged_model.zip
+gptq_int8.zip
