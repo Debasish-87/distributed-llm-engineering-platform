@@ -1,0 +1,10 @@
+model:
+  registry_name: "Qwen2.5-3B-GPTQ-INT8"
+  alias: "champion"
+
+serving:
+  engine: "vllm"
+  host: "0.0.0.0"
+  port: 8000
+
+optimization_config: "configs/optimized_vllm.yaml"

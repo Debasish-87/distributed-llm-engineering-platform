@@ -1,0 +1,16 @@
+tracking:
+  uri: "sqlite:///mlops/mlflow.db"
+  experiment_name: "distributed-llm-engineering-platform"
+
+registry:
+  model_name: "Qwen2.5-3B-GPTQ-INT8"
+
+model:
+  path: "model/Model_outputs/quantized_models/gptq_int8"
+  format: "GPTQ"
+  quantization: "INT8"
+
+deployment:
+  approved_alias: "champion"
+  approved_version: "1"
+  

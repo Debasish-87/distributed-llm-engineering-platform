@@ -49,3 +49,9 @@ Thumbs.db
 lora_adapter.zip
 merged_model.zip
 gptq_int8.zip
+
+# MLflow local tracking data
+mlruns/
+mlops/*.db
+mlops/*.db-shm
+mlops/*.db-wal
