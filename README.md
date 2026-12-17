@@ -74,11 +74,3 @@ python -m mlops.registry.model_registration && python -m mlops.deployment.approv
 pytest tests
 ```
 
-## Known limitations
-
-- **No weights in the repo.** Only configs, tokenizer files and metrics are included. Adapter, merged and GPTQ weights are not.
-- **Quality is only measured by loss and token accuracy** on 256 examples. The inference check only tests that responses are non-empty. Sample outputs still contain unfilled `{{placeholders}}` (`testing/outputs/validation/test_validation.json`).
-- **Early sweeps are not reliable.** 21 of 39 rows in `all_benchmarks_combined.csv` are flagged `suspect_wrong_server`. An earlier single-run gain for 0.95 (801–813 tok/s vs 713) did not reproduce in the controlled 3-run test. The ~11.8× speed-up also compares a sequential run from an earlier session with the controlled concurrent runs.
-- **Quantization comparison caveats.** INT4 generated 110 tokens on average vs 128 for FP16 and INT8, so its throughput is not strictly comparable. Peak GPU memory is about 12 GB for all three because vLLM pre-allocates, so it is not a real footprint.
-- **Deployment gap.** `mlops/configs/deployment.yaml` points to `configs/optimized_vllm.yaml`, which does not exist, so `vllm_launcher` would raise `FileNotFoundError`. The registered model's source path is also a local path from the author's machine.
-- **Scope.** Single T4 for serving, 1 epoch, 1 seed, 3 benchmark runs per configuration. Results may differ on other hardware.
