@@ -22,7 +22,10 @@ class VLLMEngine:
         if not isinstance(prompts, list) or not prompts:
             raise ValueError("Prompts must be a non-empty list.")
 
-        if not all(isinstance(prompt, str) and prompt.strip() for prompt in prompts):
+        if not all(
+            isinstance(prompt, str) and prompt.strip()
+            for prompt in prompts
+        ):
             raise ValueError("Every prompt must be a non-empty string.")
 
         if (
@@ -60,19 +63,45 @@ class VLLMEngine:
             itl = None
 
             if request_metrics is not None:
-                arrival = getattr(request_metrics, "arrival_time", None)
-                first_token = getattr(request_metrics, "first_token_time", None)
-                time_per_output_token = getattr(
+                first_token_latency = getattr(
                     request_metrics,
-                    "time_per_output_token",
+                    "first_token_latency",
                     None,
                 )
 
-                if arrival is not None and first_token is not None:
-                    ttft = first_token - arrival
+                first_token_ts = getattr(
+                    request_metrics,
+                    "first_token_ts",
+                    None,
+                )
 
-                if time_per_output_token is not None:
-                    itl = time_per_output_token
+                last_token_ts = getattr(
+                    request_metrics,
+                    "last_token_ts",
+                    None,
+                )
+
+                num_tokens = getattr(
+                    request_metrics,
+                    "num_generation_tokens",
+                    0,
+                )
+
+                if (
+                    first_token_latency is not None
+                    and first_token_latency > 0
+                ):
+                    ttft = first_token_latency
+
+                if (
+                    num_tokens > 1
+                    and first_token_ts is not None
+                    and last_token_ts is not None
+                    and last_token_ts >= first_token_ts
+                ):
+                    itl = (
+                        last_token_ts - first_token_ts
+                    ) / (num_tokens - 1)
 
             results.append({
                 "prompt": output.prompt,
@@ -88,3 +117,4 @@ class VLLMEngine:
         if self.llm is not None:
             del self.llm
             self.llm = None
+            

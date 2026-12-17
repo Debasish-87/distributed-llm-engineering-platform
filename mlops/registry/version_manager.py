@@ -45,4 +45,3 @@ def list_model_versions():
 
 if __name__ == "__main__":
     list_model_versions()
-    

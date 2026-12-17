@@ -1,0 +1,19 @@
+model:
+  path: model/Model_outputs/quantized_models/gptq_int8
+  name: Qwen2.5-3B-Instruct-GPTQ-INT8
+engine:
+  name: vllm
+  configuration: gpu_memory_095
+  parameters:
+    dtype: auto
+    tensor_parallel_size: 1
+    gpu_memory_utilization: 0.95
+    max_model_len: 2048
+benchmark:
+  warmup_runs: 3
+  test_runs: 10
+  max_new_tokens: 128
+cost:
+  gpu_hourly_cost_usd: null
+output:
+  results_dir: inference/outputs/benchmarks

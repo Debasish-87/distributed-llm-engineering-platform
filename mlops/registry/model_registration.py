@@ -69,4 +69,3 @@ def register_model():
 
 if __name__ == "__main__":
     register_model()
-    

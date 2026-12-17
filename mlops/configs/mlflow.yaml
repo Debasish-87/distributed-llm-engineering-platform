@@ -13,4 +13,3 @@ model:
 deployment:
   approved_alias: "champion"
   approved_version: "1"
-  

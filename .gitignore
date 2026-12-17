@@ -12,7 +12,7 @@ venv/
 .env
 
 # Training outputs
-outputs/
+/outputs/
 *.log
 
 # Model checkpoints and weights
@@ -33,7 +33,20 @@ data/datasets/
 data/raw/
 
 # Generated outputs
-inference/outputs/
+inference/outputs/*
+!inference/outputs/README.md
+!inference/outputs/benchmarks/
+inference/outputs/benchmarks/*
+!inference/outputs/benchmarks/README.md
+!inference/outputs/benchmarks/final_validation/
+inference/outputs/benchmarks/final_validation/*
+!inference/outputs/benchmarks/final_validation/summary/
+!inference/outputs/benchmarks/final_validation/charts/
+!inference/outputs/benchmarks/final_validation/reports/
+!inference/outputs/benchmarks/final_validation/summary/controlled_runs.csv
+!inference/outputs/benchmarks/final_validation/charts/throughput_comparison.png
+!inference/outputs/benchmarks/final_validation/reports/FINAL_BENCHMARK_REPORT.md
+
 testing/outputs/
 model/quantization/outputs/
 

@@ -30,4 +30,3 @@ def initialize_registry():
 
 if __name__ == "__main__":
     initialize_registry()
-    
